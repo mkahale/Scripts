@@ -1,0 +1,14 @@
+{
+  "affected_projects": [],
+  "audit_job_id": null,
+  "category": "security",
+  "created_at": "2026-08-10T15:05:10.432873+00:00",
+  "file": "OSAppListV1.py",
+  "line": 79,
+  "mode": "finding",
+  "project_path": null,
+  "ref": "HYRAX-1",
+  "severity": "high",
+  "title": "Hardcoded API bearer token placeholder committed to source",
+  "tool": "mini_audit"
+}
