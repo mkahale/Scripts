@@ -1,0 +1,14 @@
+{
+  "affected_projects": [],
+  "audit_job_id": null,
+  "category": "correctness",
+  "created_at": "2026-08-10T21:14:12.297615+00:00",
+  "file": "OSAppListV1.py",
+  "line": 99,
+  "mode": "finding",
+  "project_path": null,
+  "ref": "HYRAX-3",
+  "severity": "medium",
+  "title": "`pathlib.Path(\"__file__\")` treats the string literal `__file__` as a path instead of the module path",
+  "tool": "mini_audit"
+}

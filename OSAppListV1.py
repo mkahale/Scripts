@@ -50,9 +50,9 @@ __version__ = "1.0.0"
 
 # Standard library
 import csv
-from datetime import datetime
 import pathlib
 import sys
+from datetime import datetime
 
 # 3rd party imports
 
@@ -60,7 +60,7 @@ import sys
 # install it.
 try:
     import requests
-except ImportError as error:
+except ImportError:
     sys.exit(
         "Looks like you need to install the requests module. Open a Terminal and run python3 -m "
         "pip install requests."
@@ -96,7 +96,7 @@ HEADERS = {
 REPORT_NAME = "app_install_report_" + datetime.today().strftime("%Y%m%d") + ".csv"
 
 # Current working directory
-HERE = pathlib.Path("__file__").parent
+HERE = pathlib.Path(__file__).parent
 
 
 def get_all_devices():
@@ -185,9 +185,7 @@ def return_unique_apps(app_list):
     install_count = []
 
     for app in app_list:
-
         if app not in unique_app_list:
-
             unique_app_list.append(app)
             install_count.append(
                 {
@@ -215,7 +213,6 @@ def write_report(app_list):
 
         # Loop over the app list sorted by app_name
         for app in sorted(app_list, key=lambda k: k["app_name"]):
-
             # Write row to csv file
             writer.writerow(
                 {
@@ -230,9 +227,9 @@ def write_report(app_list):
 def main():
     """Run main logic"""
 
-    print("")
+    print()
     print(f"Base URL: {BASE_URL}")
-    print("")
+    print()
 
     # Get all device inventory records
     kandji_device_inventory = get_all_devices()
