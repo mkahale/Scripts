@@ -3,6 +3,11 @@
 """kandji_app_install_report.py
 Return a report of all apps, app versions, and number of installationss from a
 specified Kondji instance.
+
+Required environment variables (never commit real values to source):
+  KANDJI_TOKEN    – Kandji API bearer token
+  KANDJI_BASE_URL – (optional) Kandji API base URL; defaults to the
+                    us-1 region endpoint pattern if not set
 """
 
 ###################################################################################################
@@ -50,9 +55,10 @@ __version__ = "1.0.0"
 
 # Standard library
 import csv
-from datetime import datetime
+import os
 import pathlib
 import sys
+from datetime import datetime
 
 # 3rd party imports
 
@@ -60,7 +66,7 @@ import sys
 # install it.
 try:
     import requests
-except ImportError as error:
+except ImportError:
     sys.exit(
         "Looks like you need to install the requests module. Open a Terminal and run python3 -m "
         "pip install requests."
@@ -72,11 +78,30 @@ except ImportError as error:
 ###################################################################################################
 
 
-# Initialize some variables
-# Kandji API base URL
-BASE_URL = "https://YourTenantDomainHere.clients.us-1.kandji.io/api/v1/"
-# Kandji Bearer Token
-TOKEN = "BearerTokenHere"
+# Kandji API base URL — read from the environment so credentials are never stored in source.
+# Set KANDJI_BASE_URL in your shell or CI/CD environment before running this script.
+# Example (bash):
+#   export KANDJI_BASE_URL="https://YourTenantDomainHere.clients.us-1.kandji.io/api/v1/"
+#   export KANDJI_TOKEN="your-api-token"
+BASE_URL = os.environ.get("KANDJI_BASE_URL", "")
+
+# Kandji Bearer Token — read from the environment variable KANDJI_TOKEN.
+TOKEN = os.environ.get("KANDJI_TOKEN", "")
+
+# Fail fast with a clear message if required credentials are missing.
+_missing = [
+    name
+    for name, val in (("KANDJI_TOKEN", TOKEN), ("KANDJI_BASE_URL", BASE_URL))
+    if not val
+]
+if _missing:
+    sys.exit(
+        f"Error: the following required environment variable(s) are not set: "
+        f"{', '.join(_missing)}.\n"
+        "Set them before running this script, e.g.:\n"
+        "  export KANDJI_TOKEN='<your-api-token>'\n"
+        "  export KANDJI_BASE_URL='https://YourTenant.clients.us-1.kandji.io/api/v1/'"
+    )
 
 
 ###################################################################################################
@@ -185,9 +210,7 @@ def return_unique_apps(app_list):
     install_count = []
 
     for app in app_list:
-
         if app not in unique_app_list:
-
             unique_app_list.append(app)
             install_count.append(
                 {
@@ -215,7 +238,6 @@ def write_report(app_list):
 
         # Loop over the app list sorted by app_name
         for app in sorted(app_list, key=lambda k: k["app_name"]):
-
             # Write row to csv file
             writer.writerow(
                 {
@@ -230,9 +252,9 @@ def write_report(app_list):
 def main():
     """Run main logic"""
 
-    print("")
+    print()
     print(f"Base URL: {BASE_URL}")
-    print("")
+    print()
 
     # Get all device inventory records
     kandji_device_inventory = get_all_devices()
