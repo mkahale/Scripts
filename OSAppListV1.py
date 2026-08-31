@@ -103,14 +103,25 @@ def get_all_devices():
     """Retrive all device inventory records from Kandji"""
 
     # The API endpont to target
-    endpoint = "devices/?limit='10000'?platform=iPad"
+    endpoint = "devices/"
+
+    # Query string parameters. Letting requests build and encode the query
+    # string (rather than hand-concatenating it onto the endpoint) avoids
+    # bugs like duplicate "?" separators or unintended string quoting of
+    # numeric values.
+    params = {
+        "limit": 10000,
+        "platform": "iPad",
+    }
 
     # Initiate var that will be returned
     data = None
 
     try:
         # Make the api call to Kandji
-        response = requests.get(BASE_URL + endpoint, headers=HEADERS, timeout=10)
+        response = requests.get(
+            BASE_URL + endpoint, headers=HEADERS, params=params, timeout=10
+        )
 
         # Store the HTTP status code
         response_code = response.status_code
