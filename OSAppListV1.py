@@ -196,9 +196,7 @@ def return_unique_apps(app_list):
     install_count = []
 
     for app in app_list:
-
         if app not in unique_app_list:
-
             unique_app_list.append(app)
             install_count.append(
                 {
@@ -226,7 +224,6 @@ def write_report(app_list):
 
         # Loop over the app list sorted by app_name
         for app in sorted(app_list, key=lambda k: k["app_name"]):
-
             # Write row to csv file
             writer.writerow(
                 {
